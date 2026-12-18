@@ -20,7 +20,7 @@ test:           ## pruebas de Python (unittest) y de JavaScript (node --test)
 
 check: test
 	bash -n session/oscar-session session/oscar-session-inner session/oscar-hyprland-session session/oscar-hyprland-start session/oscarctl scripts/instalar.sh
-	bash -n session/oscar-greeter-session session/oscar-configurar-inicio iso/construir.sh iso/airootfs/usr/local/bin/oscar-live-setup iso/airootfs/usr/local/bin/oscar-instalar
+	bash -n session/oscar-greeter-session session/oscar-configurar-inicio session/oscar-cage iso/construir.sh iso/airootfs/usr/local/bin/oscar-live-setup iso/airootfs/usr/local/bin/oscar-instalar
 
 assets:         ## regenera iconos y capturas del catálogo de demostración
 	$(PYTHON) tools/gen_demo_assets.py
@@ -33,7 +33,8 @@ install:        ## instala en $(PREFIX) (usa sudo para /usr o /usr/local)
 	  $(DESTDIR)$(LIBDIR)/session/oscar-hyprland-session $(DESTDIR)$(LIBDIR)/session/oscar-hyprland-start \
 	  $(DESTDIR)$(LIBDIR)/session/oscarctl $(DESTDIR)$(LIBDIR)/shellhost/oscar_shell_host.py \
 	  $(DESTDIR)$(LIBDIR)/greeter/oscar_greeter.py $(DESTDIR)$(LIBDIR)/session/oscar-greeter-session \
-	  $(DESTDIR)$(LIBDIR)/session/oscar-configurar-inicio
+	  $(DESTDIR)$(LIBDIR)/session/oscar-configurar-inicio $(DESTDIR)$(LIBDIR)/session/oscar-cage \
+	  $(DESTDIR)$(LIBDIR)/shellhost/oscar_kiosk.py
 	for s in oscar-session oscar-hyprland-session oscar-greeter-session; do \
 	  sed "s|^OSCAR_DEFAULT_LIBDIR=.*|OSCAR_DEFAULT_LIBDIR=$(LIBDIR)   # instalado por make|" session/$$s > $(DESTDIR)$(BINDIR)/$$s; \
 	  chmod 755 $(DESTDIR)$(BINDIR)/$$s; done

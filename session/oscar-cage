@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# oscar-cage — arranca cage y, si no puede dibujar con la tarjeta gráfica (una máquina virtual sin
+# aceleración 3D, una tarjeta sin controlador…), lo vuelve a arrancar dibujando por software.
+#
+#   oscar-cage [opciones de cage] -- programa [argumentos]
+#
+# Se entiende que no pudo dibujar si cage termina con error en sus primeros segundos. Entonces se
+# repite con WLR_RENDERER=pixman (wlroots dibuja con la CPU), WebKit deja de usar la GPU y
+# OSCAR_SOFTWARE_RENDER=1 hace que el shell lo explique. Si ya se eligió un modo de dibujo
+# (WLR_RENDERER), no se repite.
+set -uo pipefail
+
+RETRY_WINDOW=10   # segundos
+
+if [[ -n ${WLR_RENDERER:-} ]]; then
+  exec cage "$@"
+fi
+
+start=$SECONDS
+cage "$@"
+status=$?
+if (( status == 0 || SECONDS - start >= RETRY_WINDOW )); then
+  exit "$status"
+fi
+
+echo "oscar-cage: cage no pudo arrancar con la tarjeta gráfica (código $status); lo intento sin aceleración 3D" >&2
+export WLR_RENDERER=pixman OSCAR_SOFTWARE_RENDER=1 LIBGL_ALWAYS_SOFTWARE=1
+export WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITING_MODE=1
+exec cage "$@"

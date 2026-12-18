@@ -272,7 +272,10 @@ def run_checks(env: Env | None = None) -> tuple[list[Check], dict]:
     # --- sesión clásica (cage) ---
     add("cage", "cage", "cage", bool(env.which("cage")), "", "cage", ("cage",))
     browser = next((b for b in BROWSERS if env.which(b)), None)
-    add("cage", "browser", "Navegador para el modo quiosco", bool(browser), browser or "", "browser", ("cage",))
+    # Sin Chromium ni Firefox sirve el quiosco de Oscar (shellhost/oscar_kiosk.py), que usa WebKitGTK.
+    kiosk = f"quiosco de Oscar (WebKit2 {webkit})" if webkit and gi_ok and env.gi("Gtk", "3.0") else ""
+    add("cage", "browser", "Navegador para el modo quiosco", bool(browser or kiosk), browser or kiosk, "browser",
+        ("cage",))
 
     # --- dispositivos ---
     nm = env.which("nmcli")

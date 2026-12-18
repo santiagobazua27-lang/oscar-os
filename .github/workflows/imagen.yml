@@ -1,12 +1,19 @@
 # Construye la imagen de Oscar OS (USB en vivo + instalador) y la publica en «Releases».
-# Se lanza a mano: pestaña «Actions» → «Imagen de Oscar OS» → «Run workflow».
+# Se lanza a mano: pestaña «Actions» → «Imagen de Oscar OS» → «Run workflow». Con «borrador»
+# marcado, la release se crea sin publicar: solo la ve quien puede editar el repositorio, hasta
+# que alguien pulse «Publish release».
 #
 # Se publica en Releases y no como «artifact» porque en un repositorio privado el plan
 # gratuito solo guarda 500 MB de artifacts, y la imagen ocupa unos 2 GB. Cada archivo de una
 # release puede tener hasta 2 GB: si la imagen es mayor, se parte en dos (ver las notas).
 name: Imagen de Oscar OS
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      borrador:
+        description: 'Crear la release como borrador (sin publicar)'
+        type: boolean
+        default: false
 
 jobs:
   imagen:
@@ -19,7 +26,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h /
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pruebas y construcción en un contenedor de Arch Linux
         run: |
@@ -35,17 +42,21 @@ jobs:
       - name: Publicar la imagen en Releases
         env:
           GH_TOKEN: ${{ github.token }}
+          BORRADOR: ${{ inputs.borrador }}
         run: |
           sudo chown -R "$(id -u):$(id -g)" salida
           cd salida
           iso="$(ls *.iso)"
           sha256sum "$iso" > "$iso.sha256"
-          notas="Imagen en vivo + instalador de Oscar OS (basada en Arch Linux). Grábala en un USB con balenaEtcher o Rufus (modo DD). Comprueba la descarga con el archivo .sha256."
+          notas="Imagen en vivo + instalador de Oscar OS (basada en Arch Linux). Grábala en un USB con balenaEtcher o Rufus (modo DD). Comprueba la descarga con el archivo .sha256. En VirtualBox, activa la aceleración 3D (Pantalla → VMSVGA → Habilitar aceleración 3D); sin ella, Oscar OS arranca en la sesión clásica, dibujada por software y más lenta."
           if [ "$(stat -c %s "$iso")" -gt 2000000000 ]; then
             split -b 1900M -d "$iso" "$iso.parte"
             rm "$iso"
             notas="$notas La imagen viene en partes (.parte00, .parte01…): descárgalas todas y únelas. En Windows (símbolo del sistema): copy /b $iso.parte00 + $iso.parte01 $iso . En Linux: cat $iso.parte* > $iso"
           fi
           ls -lh
-          gh release create "imagen-${{ github.run_number }}" --repo "$GITHUB_REPOSITORY" \
-            --title "Oscar OS — imagen ${{ github.run_number }}" --notes "$notas" ./*
+          extra=()
+          if [ "$BORRADOR" = "true" ]; then extra+=(--draft); fi
+          # --target: la etiqueta señala el commit construido, también si se lanzó desde otra rama
+          gh release create "imagen-${{ github.run_number }}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Oscar OS — imagen ${{ github.run_number }}" --notes "$notas" "${extra[@]}" ./*

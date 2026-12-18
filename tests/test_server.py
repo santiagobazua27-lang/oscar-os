@@ -11,6 +11,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from oscard.config import Paths, SettingsError, SettingsStore
 from oscard.files import FileError, FileService, seed_dev_home
@@ -270,6 +271,17 @@ class DeviceAndNotificationRouteTests(unittest.TestCase):
         session = self.call("GET", "/api/session")[1]
         self.assertFalse(session["lock"]["available"])
         self.assertEqual(session["notifications"]["status"], "inactive")
+
+    def test_session_reports_the_fallback_modes(self):
+        """Los lanzadores avisan si Hyprland no arrancó o si se dibuja sin aceleración 3D."""
+        flags = ("OSCAR_SOFTWARE_RENDER", "OSCAR_HYPRLAND_FAILED")
+        clean = {k: v for k, v in os.environ.items() if k not in flags}
+        with mock.patch.dict(os.environ, clean, clear=True):
+            session = self.call("GET", "/api/session")[1]
+        self.assertEqual((session["software_render"], session["hyprland_failed"]), (False, False))
+        with mock.patch.dict(os.environ, dict.fromkeys(flags, "1")):
+            session = self.call("GET", "/api/session")[1]
+        self.assertEqual((session["software_render"], session["hyprland_failed"]), (True, True))
 
 
 class FileServiceTests(unittest.TestCase):

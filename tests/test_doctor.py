@@ -139,6 +139,14 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(summary["sessions"]["cage"]["ready"])
         self.assertEqual(by_id(checks)["hyprland"].fix, "instala: hyprland")
 
+    def test_classic_session_uses_the_webkit_kiosk_without_a_browser(self):
+        checks, summary = run_checks(FakeEnv(missing={"chromium"}))
+        self.assertTrue(summary["sessions"]["cage"]["ready"])
+        self.assertEqual(by_id(checks)["browser"].detail, "quiosco de Oscar (WebKit2 4.1)")
+        checks, summary = run_checks(FakeEnv(missing={"chromium"}, gi_missing={"WebKit2"}))
+        self.assertFalse(summary["sessions"]["cage"]["ready"])
+        self.assertEqual(by_id(checks)["browser"].status, "falta")
+
     def test_hints_use_the_family_package_names(self):
         checks, _ = run_checks(FakeEnv(gi_missing={"GtkLayerShell", "WebKit2-4.1"}, family="arch"))
         c = by_id(checks)

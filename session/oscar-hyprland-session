@@ -4,7 +4,13 @@
 # Genera la configuración de Hyprland para la versión instalada (Lua en ≥ 0.56,
 # hyprlang en versiones anteriores) y arranca Hyprland con ella. Hyprland lanza
 # después oscar-hyprland-start (oscard + superficies del shell).
+#
+# Hyprland necesita aceleración 3D. Si falta, o si no arranca (una máquina virtual sin 3D,
+# una tarjeta sin controlador…), se abre la sesión clásica (cage), que también sabe dibujar
+# por software. OSCAR_HYPRLAND_FAILED=1 hace que el shell lo explique.
 set -euo pipefail
+
+RETRY_WINDOW=20   # segundos: si Hyprland termina con error antes, no llegó a arrancar
 
 OSCAR_DEFAULT_LIBDIR=/usr/lib/oscar-os   # «make install» reescribe esta línea
 
@@ -30,13 +36,24 @@ case ":${XDG_DATA_DIRS:-}:" in
   *) export XDG_DATA_DIRS="$flatpak_dirs:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
 esac
 
+classic() {
+  echo "oscar-hyprland-session: $1; abro la sesión clásica de Oscar OS (cage)" >&2
+  export OSCAR_HYPRLAND_FAILED=1
+  exec "$libdir/session/oscar-session"
+}
+
 hyprland="$(command -v Hyprland || command -v hyprland || true)"
-if [[ -z "$hyprland" ]]; then
-  echo "oscar-hyprland-session: falta Hyprland. Instálalo o usa la sesión «Oscar OS» (cage)." >&2
-  exit 1
-fi
+[[ -n "$hyprland" ]] || classic "falta Hyprland"
 
 rundir="${XDG_RUNTIME_DIR:-/tmp/oscar-$UID}/oscar-os"
 mkdir -p "$rundir" && chmod 700 "$rundir"
-config="$(cd "$libdir" && "${OSCAR_PYTHON:-python3}" -m oscard.compositor.hyprconf --out "$rundir" --libdir "$libdir")"
-exec "$hyprland" --config "$config"
+config="$(cd "$libdir" && "${OSCAR_PYTHON:-python3}" -m oscard.compositor.hyprconf --out "$rundir" --libdir "$libdir")" ||
+  classic "no se pudo generar la configuración de Hyprland"
+
+start=$SECONDS
+status=0
+"$hyprland" --config "$config" || status=$?
+if (( status != 0 && SECONDS - start < RETRY_WINDOW )); then
+  classic "Hyprland no pudo arrancar (código $status; ¿falta aceleración 3D?)"
+fi
+exit "$status"

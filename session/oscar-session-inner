@@ -48,8 +48,14 @@ done
 if [[ ${#browser[@]} -eq 0 ]] && command -v firefox >/dev/null 2>&1; then
   browser=(firefox --kiosk --new-instance --profile "$profile" "file://$launcher")
 fi
+# Sin Chromium ni Firefox (la imagen en vivo, por ejemplo): el quiosco de Oscar con WebKitGTK.
+# Lee la dirección de oscard del archivo, así que el token tampoco pasa por la línea de órdenes.
+kiosk="$libdir/shellhost/oscar_kiosk.py"
+if [[ ${#browser[@]} -eq 0 ]] && "$python" "$kiosk" --check 2>/dev/null; then
+  browser=("$python" "$kiosk" "$url_file")
+fi
 if [[ ${#browser[@]} -eq 0 ]]; then
-  echo "oscar-session: no hay navegador compatible (Chromium o Firefox)" >&2
+  echo "oscar-session: no hay navegador compatible (Chromium, Firefox o WebKitGTK)" >&2
   kill "$oscard_pid"
   exit 1
 fi

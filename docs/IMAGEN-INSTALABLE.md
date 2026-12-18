@@ -1,7 +1,9 @@
 # Imagen instalable de Oscar OS (USB en vivo + instalador)
 
-> **Estado:** preparada, **ni construida ni probada**. Se escribió en Windows, donde no se puede
-> ejecutar archiso. Este documento dice cómo construirla y qué comprobar la primera vez.
+> **Estado:** se construye en GitHub Actions (la primera, «imagen-1», el 18-12-2026). Su primera
+> prueba fue en VirtualBox **sin aceleración 3D** y se quedaba en una pantalla negra con errores;
+> desde entonces Oscar OS pasa a la sesión clásica dibujada por software (aún sin probar en
+> una máquina real). Este documento dice cómo construirla y qué comprobar la primera vez.
 
 ## Qué es
 
@@ -65,6 +67,17 @@ las notas de la release).
 
 Arranca el PC desde el USB (tecla de menú de arranque: F12, F11, Esc u Opción según el equipo).
 
+## Probarla en una máquina virtual
+
+El escritorio completo (Hyprland) necesita **aceleración 3D**. En VirtualBox, con la máquina
+apagada del todo: *Configuración → Pantalla* → controlador gráfico **VMSVGA**, **128 MB** de
+memoria de vídeo y **Habilitar aceleración 3D** (si no aparece, cambia arriba al modo *Experto*).
+En QEMU/virt-manager, usa `virtio-gpu` con OpenGL.
+
+Sin aceleración 3D, Oscar OS no se queda en una pantalla negra con errores: como Hyprland no puede
+arrancar, abre la sesión clásica (cage), que se dibuja por software, más despacio. La pantalla de
+inicio hace lo mismo. Un aviso en el escritorio explica qué pasa.
+
 ## Instalar
 
 En la sesión en vivo, pulsa **«Instalar Oscar OS»** en el dock. Se abre un terminal con
@@ -83,6 +96,8 @@ En «Profile» deja **Minimal**: el escritorio lo pone Oscar OS. Al terminar, re
       desactivado: la imagen no está firmada).
 - [ ] La sesión en vivo entra sola en «Oscar OS (Hyprland)» y no se bloquea la pantalla
       (el usuario en vivo no tiene contraseña; por eso el bloqueo automático está desactivado).
+- [ ] En una máquina virtual **sin** aceleración 3D aparece la sesión clásica con el aviso
+      «Oscar OS va sin aceleración 3D», y al cerrar sesión, la pantalla de inicio de Oscar.
 - [ ] Wi‑Fi con NetworkManager, sonido y Bluetooth en la sesión en vivo.
 - [ ] «Instalar Oscar OS» abre archinstall con los paquetes de Oscar y la instalación encuentra
       el repositorio `oscar` (si archinstall no usara el `pacman.conf` del sistema en vivo,

@@ -186,6 +186,17 @@ async function boot() {
         timeout: 7000,
       });
     }
+    // Modos de reserva: Hyprland no arrancó (sesión clásica) o no hay aceleración 3D (se dibuja por software).
+    if (full && (session.hyprland_failed || session.software_render)) {
+      notify({
+        title: session.software_render ? 'Oscar OS va sin aceleración 3D' : 'Sesión clásica de Oscar OS',
+        body: (session.hyprland_failed ? 'El escritorio completo (Hyprland) no pudo arrancar, así que estás en la sesión clásica. ' : '')
+          + (session.software_render
+            ? 'La pantalla se dibuja sin la tarjeta gráfica y irá más lenta. En una máquina virtual, apágala, activa la aceleración 3D en su configuración de pantalla y vuelve a arrancarla.'
+            : ''),
+        timeout: 20000,
+      });
+    }
   }, wait);
   setInterval(refreshControls, 60000);
 }

@@ -16,4 +16,5 @@ fi
 layout="$(cd "$libdir" && python3 -c 'from oscard.compositor.hyprconf import detect_kb_layout; print(detect_kb_layout())' 2>/dev/null || true)"
 [[ "$layout" =~ ^[a-z]{2,8}(,[a-z]{2,8})*$ ]] || layout=us
 export XKB_DEFAULT_LAYOUT="$layout"
-exec cage -s -m last -- python3 "$libdir/greeter/oscar_greeter.py"
+# oscar-cage repite sin aceleración 3D si cage no puede dibujar con la tarjeta gráfica.
+exec "$libdir/session/oscar-cage" -s -m last -- python3 "$libdir/greeter/oscar_greeter.py"

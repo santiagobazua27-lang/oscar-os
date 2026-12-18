@@ -26,7 +26,7 @@ iconos de trazo propios y animaciones cortas (200 ms) que respetan «reducir mov
 
 ```
 Sesión Wayland «Oscar OS» (oscar-session)
- └─ cage (compositor kiosco) ── navegador Chromium/Firefox en modo kiosco
+ └─ cage (compositor kiosco) ── Chromium/Firefox en modo kiosco, o el quiosco WebKitGTK de Oscar
       └─ Oscar Shell  (shell/: HTML + CSS + JS con Preact/htm, sin compilación)
            barra superior · dock · centro de control · barra de comandos · avisos
            gestor de ventanas en mosaico + espacios de trabajo + atajos
@@ -77,6 +77,11 @@ que cambia y se deshace con `--quitar-pantalla-de-inicio`.
 
 **Instalar desde un USB:** la imagen basada en Arch (USB en vivo + instalador) se construye con
 `bash iso/construir.sh` en un Arch, o en GitHub Actions. Ver [docs/IMAGEN-INSTALABLE.md](docs/IMAGEN-INSTALABLE.md).
+
+**Sin aceleración 3D** (una máquina virtual sin 3D, una tarjeta sin controlador): si Hyprland no
+arranca, se abre la sesión clásica, y cage repite dibujando por software (`WLR_RENDERER=pixman`)
+si no puede usar la tarjeta gráfica. Lo mismo hace la pantalla de inicio. Un aviso explica qué pasa.
+En VirtualBox, activa la aceleración 3D para tener el escritorio completo.
 
 ## Compilar
 
@@ -259,23 +264,26 @@ Verificado en Windows 11 (Python 3.11, navegador Chromium del entorno de desarro
 - Los nombres de todos los paquetes del instalador, contra los repositorios oficiales de
   Debian 13, Ubuntu 24.04 y 26.04, Fedora 44, 45 y rawhide y Arch (`tools/comprobar_paquetes.py`,
   16 y 17-12-2026). Todos existen salvo hyprsunset fuera de Arch (Oscar usa entonces su filtro).
-- 197 pruebas de Python y 15 de JavaScript. Se omiten 3 en Windows: la terminal PTY, las
+- 208 pruebas de Python y 15 de JavaScript. Se omiten 3 en Windows: la terminal PTY, las
   rutas de iconos POSIX y la del instalador ejecutado como root. GitHub las ejecuta en Linux
   en cada envío (`.github/workflows/pruebas.yml`): `make check` con un usuario normal y, como
   root, la negativa del instalador a seguir. Los servicios nuevos (UDisks2, MPRIS, PackageKit, NetworkManager 802.1X,
   el agente de BlueZ, greetd, cliphist, grim…) se prueban con buses D-Bus, sockets u órdenes falsos. Las órdenes exactas de `nmcli`/`pactl` y las llamadas D-Bus a BlueZ
   se prueban con dobles. Las del servidor de avisos, con un bus falso. El instalador, contra
   `apt`/`dnf`/`pacman`, `sudo`, `make` y `flatpak` falsos que solo anotan lo que se les pide.
+  Los lanzadores de sesión (paso a la sesión clásica y dibujo por software), con `cage` y
+  Hyprland falsos.
 
 **No verificado** (falta un Linux): el backend libflatpak contra Flatpak real (solo contra
 un doble de su API), la terminal PTY, el lanzamiento de apps `.desktop`, las acciones de
-energía, la sesión `cage`, toda la fase 2 sobre Hyprland real (configuración generada, IPC
+energía, la sesión `cage` (también su modo sin aceleración 3D y el quiosco WebKitGTK), toda la fase 2 sobre Hyprland real (configuración generada, IPC
 real y anfitrión GTK/WebKitGTK) y todo lo de uso diario contra servicios reales:
 NetworkManager (también 802.1X y VPN), PipeWire, BlueZ y su agente, el servidor de avisos con
 apps de verdad, hyprlock, hypridle, hyprsunset, grim/slurp, cliphist, UDisks2, UPower,
 power-profiles-daemon, PackageKit, MPRIS, greetd y la pantalla de inicio, gnome-keyring,
 portales, polkit, varios monitores, el instalador en una distribución real y la imagen
-instalable (se construye en GitHub, pero aún no se ha arrancado).
+instalable (se construye en GitHub; en VirtualBox sin aceleración 3D se quedaba en una pantalla
+de errores, y el modo sin aceleración que lo corrige aún no se ha probado).
 [docs/PRUEBA-EN-LINUX.md](docs/PRUEBA-EN-LINUX.md) tiene la lista para comprobarlo.
 
 ## Estructura

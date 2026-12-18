@@ -5,8 +5,9 @@ Bluetooth, compositor). Esta guía sirve para instalarlo en un Linux de verdad y
 punto por punto, lo que todavía no se ha podido probar con hardware real.
 
 > Consejo: pruébalo primero en un equipo de repuesto o en una máquina virtual con aceleración
-> 3D (QEMU/virt-manager con `virtio-gpu` y OpenGL). Hyprland necesita una GPU que funcione
-> con Wayland; en VirtualBox suele ir mal.
+> 3D (QEMU/virt-manager con `virtio-gpu` y OpenGL, o VirtualBox con VMSVGA y «Habilitar
+> aceleración 3D», donde puede ir peor). Hyprland necesita una GPU que funcione con Wayland.
+> Sin 3D, Oscar OS abre la sesión clásica dibujada por software, más lenta, y lo avisa.
 
 ## 1. Qué distribución elegir
 
@@ -81,6 +82,9 @@ Marca cada punto. Si algo falla, mira el apartado 5.
 - [ ] Al entrar se ven el fondo, la barra superior y el dock, y `Super+Espacio` abre la barra de órdenes.
 - [ ] `oscarctl state` muestra los espacios y las ventanas abiertas.
 - [ ] Una app nativa (por ejemplo, Firefox) entra en el mosaico junto a las de Oscar.
+- [ ] Sin aceleración 3D (máquina virtual sin 3D): al entrar en «Oscar OS (Hyprland)» se abre la
+      sesión clásica con el aviso «Oscar OS va sin aceleración 3D», y la pantalla de inicio se ve.
+      Sin Chromium ni Firefox, la sesión clásica usa el quiosco WebKitGTK de Oscar.
 
 ### Wi‑Fi (NetworkManager)
 - [ ] Centro de control → flecha de Wi‑Fi: la lista coincide con `nmcli device wifi list`.

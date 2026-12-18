@@ -197,6 +197,9 @@ def _session(ctx: Context, req):
     return {
         "ok": True, "version": __version__, "codename": CODENAME, "dev": ctx.dev,
         "platform": sys.platform, "session": bool(os.environ.get("OSCAR_SESSION")),
+        # modos de reserva que ponen los lanzadores de sesión (oscar-cage, oscar-hyprland-session)
+        "software_render": bool(os.environ.get("OSCAR_SOFTWARE_RENDER")),
+        "hyprland_failed": bool(os.environ.get("OSCAR_HYPRLAND_FAILED")),
         "user": os.environ.get("USER") or os.environ.get("USERNAME") or "",
         "terminal": ctx.terminal.info(), "apps_backend": ctx.apps.backend(),
         "store_mode": ctx.store.mode,
