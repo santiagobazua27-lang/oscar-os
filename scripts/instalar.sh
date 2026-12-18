@@ -10,6 +10,8 @@
 # ni shells intermedias. Las opciones solo aceptan valores conocidos. La contraseña de
 # administrador (sudo) se pide solo para instalar paquetes y copiar los archivos de Oscar.
 set -euo pipefail
+# En Debian y Raspberry Pi OS greetd está en /usr/sbin, que no suele estar en el PATH de un usuario normal.
+export PATH="$PATH:/usr/local/sbin:/usr/sbin:/sbin"
 
 cd "$(dirname "$(readlink -f "$0")")/.."
 

@@ -96,6 +96,7 @@ POLKIT_AGENTS = (
     "/usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1", "/usr/libexec/kf6/polkit-kde-authentication-agent-1",
     "/usr/bin/lxpolkit", "/usr/bin/lxqt-policykit-agent",
 )
+SBIN_DIRS = ("/usr/local/sbin", "/usr/sbin", "/sbin")
 BROWSERS = ("chromium", "chromium-browser", "google-chrome-stable", "brave-browser", "microsoft-edge-stable", "firefox")
 OTHER_NOTIFIERS = ("mako", "dunst", "swaync", "xfce4-notifyd", "fnott", "notification-daemon", "notify-osd")
 DATA_DIRS = ("/usr/share", "/usr/local/share")
@@ -143,7 +144,8 @@ class Env:
     platform = sys.platform
 
     def which(self, name: str) -> str | None:
-        return shutil.which(name)
+        # También en sbin: en Debian y Raspberry Pi OS greetd está en /usr/sbin, fuera del PATH de un usuario normal.
+        return shutil.which(name) or shutil.which(name, path=os.pathsep.join(SBIN_DIRS))
 
     def exists(self, path: str) -> bool:
         return os.path.exists(path)

@@ -21,6 +21,7 @@ test:           ## pruebas de Python (unittest) y de JavaScript (node --test)
 check: test
 	bash -n session/oscar-session session/oscar-session-inner session/oscar-hyprland-session session/oscar-hyprland-start session/oscarctl scripts/instalar.sh
 	bash -n session/oscar-greeter-session session/oscar-configurar-inicio session/oscar-cage iso/construir.sh iso/airootfs/usr/local/bin/oscar-live-setup iso/airootfs/usr/local/bin/oscar-instalar
+	bash -n rpi/construir-rpi.sh rpi/dentro-de-la-imagen.sh
 
 assets:         ## regenera iconos y capturas del catálogo de demostración
 	$(PYTHON) tools/gen_demo_assets.py

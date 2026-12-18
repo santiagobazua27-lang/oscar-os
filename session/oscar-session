@@ -38,6 +38,12 @@ if ! command -v cage >/dev/null 2>&1; then
   exit 1
 fi
 
+# Distribución de teclado del sistema: en esta sesión nadie más se la da a cage.
+if [[ -z ${XKB_DEFAULT_LAYOUT:-} ]]; then
+  layout="$(cd "$libdir" && "${OSCAR_PYTHON:-python3}" -c 'from oscard.compositor.hyprconf import detect_kb_layout; print(detect_kb_layout())' 2>/dev/null || true)"
+  if [[ "$layout" =~ ^[a-z]{2,8}(,[a-z]{2,8})*$ ]]; then export XKB_DEFAULT_LAYOUT="$layout"; fi
+fi
+
 # -d: sin decoraciones del lado del cliente si es posible; -s: permite cambiar de VT.
 # oscar-cage repite sin aceleración 3D si cage no puede dibujar con la tarjeta gráfica.
 exec "$libdir/session/oscar-cage" -d -s -- "$libdir/session/oscar-session-inner"

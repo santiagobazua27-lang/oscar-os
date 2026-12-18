@@ -1,0 +1,55 @@
+# Construye la imagen de Oscar OS para el Raspberry Pi 5 (tarjeta SD) y la publica en «Releases».
+# Base: Raspberry Pi OS Lite de 64 bits + Oscar OS con la sesión clásica (rpi/construir-rpi.sh).
+# Se lanza a mano: «Actions» → «Imagen de Oscar OS para Raspberry Pi 5» → «Run workflow». Con
+# «borrador» marcado, la release se crea sin publicar. Nunca se marca como la última versión:
+# ese enlace sigue llevando a la imagen para PC.
+#
+# Usa un ejecutor arm64 (gratis en repositorios públicos): así se entra en la imagen sin emulación.
+name: Imagen de Oscar OS para Raspberry Pi 5
+on:
+  workflow_dispatch:
+    inputs:
+      borrador:
+        description: 'Crear la release como borrador (sin publicar)'
+        type: boolean
+        default: false
+
+jobs:
+  imagen-rpi:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq parted e2fsprogs xz-utils
+          command -v gh >/dev/null || sudo apt-get install -y -qq gh
+          df -h / /tmp
+
+      - name: Construir la imagen (Raspberry Pi OS Lite + Oscar OS)
+        run: sudo bash rpi/construir-rpi.sh
+
+      - name: Publicar la imagen en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BORRADOR: ${{ inputs.borrador }}
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" salida
+          cd salida
+          img="$(ls *.img.xz)"
+          sha256sum "$img" > "$img.sha256"
+          if [ "$(stat -c %s "$img")" -gt 2000000000 ]; then
+            echo "::error::La imagen comprimida pasa de 2 GB, el límite de un archivo en Releases"
+            exit 1
+          fi
+          ls -lh
+          notas="Oscar OS para Raspberry Pi 5 (tarjeta SD de 16 GB o más), sobre Raspberry Pi OS Lite de 64 bits, con la sesión clásica de Oscar. Grábala con Raspberry Pi Imager (opción de imagen propia, «Use custom») sin aplicar la personalización del sistema, o con balenaEtcher. Entra sola como «oscar»; la contraseña es «oscar»: cámbiala con «passwd» en la Terminal. Comprueba la descarga con el archivo .sha256."
+          extra=()
+          if [ "$BORRADOR" = "true" ]; then extra+=(--draft); fi
+          gh release create "rpi5-${{ github.run_number }}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --latest=false --title "Oscar OS para Raspberry Pi 5 — imagen ${{ github.run_number }}" --notes "$notas" \
+            "${extra[@]}" ./*

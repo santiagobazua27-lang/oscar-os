@@ -205,7 +205,16 @@ class HyprconfTests(unittest.TestCase):
         self.assertEqual(hyprconf.choose_format((0, 57, 2)), "lua")
         self.assertEqual(hyprconf.choose_format((0, 55, 4)), "conf")
         self.assertEqual(hyprconf.choose_format(None), "conf")
-        self.assertRegex(hyprconf.detect_kb_layout(), r"^[a-z]{2,3}")
+        self.assertRegex(hyprconf.detect_kb_layout(), r"^[a-z]{2,8}")
+
+    def test_keyboard_layout_from_the_system(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            debian, vconsole = Path(tmp) / "keyboard", Path(tmp) / "vconsole.conf"
+            debian.write_text('XKBMODEL="pc105"\nXKBLAYOUT="latam"\n', encoding="utf-8")
+            vconsole.write_text("KEYMAP=es\nXKBLAYOUT=es,us\n", encoding="utf-8")
+            self.assertEqual(hyprconf.detect_kb_layout((str(debian), str(vconsole))), "latam")
+            self.assertEqual(hyprconf.detect_kb_layout((str(Path(tmp) / "no-existe"), str(vconsole))), "es,us")
+            self.assertEqual(hyprconf.detect_kb_layout((str(Path(tmp) / "no-existe"),)), "us")
 
 
 class CtlTests(unittest.TestCase):

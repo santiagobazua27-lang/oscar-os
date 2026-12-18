@@ -105,14 +105,15 @@ LUA_WM = {
 }
 
 
-def detect_kb_layout() -> str:
-    """Distribución de teclado del sistema (Debian: /etc/default/keyboard; systemd: /etc/vconsole.conf)."""
-    for path in ("/etc/default/keyboard", "/etc/vconsole.conf"):
+def detect_kb_layout(paths=("/etc/default/keyboard", "/etc/vconsole.conf")) -> str:
+    """Distribución de teclado del sistema (Debian: /etc/default/keyboard; systemd: /etc/vconsole.conf).
+    Admite nombres largos como «latam» (español de Latinoamérica)."""
+    for path in paths:
         try:
             text = Path(path).read_text(encoding="utf-8")
         except OSError:
             continue
-        m = re.search(r'^XKBLAYOUT="?([a-z]{2,3}(?:,[a-z]{2,3})*)"?', text, re.M)
+        m = re.search(r'^XKBLAYOUT="?([a-z]{2,8}(?:,[a-z]{2,8})*)"?', text, re.M)
         if m:
             return m.group(1)
     return "us"

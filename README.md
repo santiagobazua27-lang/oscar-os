@@ -78,6 +78,10 @@ que cambia y se deshace con `--quitar-pantalla-de-inicio`.
 **Instalar desde un USB:** la imagen basada en Arch (USB en vivo + instalador) se construye con
 `bash iso/construir.sh` en un Arch, o en GitHub Actions. Ver [docs/IMAGEN-INSTALABLE.md](docs/IMAGEN-INSTALABLE.md).
 
+**Raspberry Pi 5:** imagen para tarjeta SD sobre Raspberry Pi OS Lite de 64 bits, con la sesión
+clásica (la gráfica del Pi 5 llega a OpenGL ES 3.1 y Hyprland pide 3.2). Se construye con
+`sudo bash rpi/construir-rpi.sh` en un Linux arm64, o en GitHub Actions. Ver [docs/RASPBERRY-PI.md](docs/RASPBERRY-PI.md).
+
 **Sin aceleración 3D** (una máquina virtual sin 3D, una tarjeta sin controlador): si Hyprland no
 arranca, se abre la sesión clásica, y cage repite dibujando por software (`WLR_RENDERER=pixman`)
 si no puede usar la tarjeta gráfica. Lo mismo hace la pantalla de inicio. Un aviso explica qué pasa.
@@ -264,7 +268,7 @@ Verificado en Windows 11 (Python 3.11, navegador Chromium del entorno de desarro
 - Los nombres de todos los paquetes del instalador, contra los repositorios oficiales de
   Debian 13, Ubuntu 24.04 y 26.04, Fedora 44, 45 y rawhide y Arch (`tools/comprobar_paquetes.py`,
   16 y 17-12-2026). Todos existen salvo hyprsunset fuera de Arch (Oscar usa entonces su filtro).
-- 208 pruebas de Python y 15 de JavaScript. Se omiten 3 en Windows: la terminal PTY, las
+- 209 pruebas de Python y 15 de JavaScript. Se omiten 3 en Windows: la terminal PTY, las
   rutas de iconos POSIX y la del instalador ejecutado como root. GitHub las ejecuta en Linux
   en cada envío (`.github/workflows/pruebas.yml`): `make check` con un usuario normal y, como
   root, la negativa del instalador a seguir. Los servicios nuevos (UDisks2, MPRIS, PackageKit, NetworkManager 802.1X,
@@ -304,10 +308,11 @@ greeter/           pantalla de inicio de sesión para greetd (la página está e
 scripts/           instalar.sh (Debian/Ubuntu, Fedora, Arch)
 packaging/arch/    PKGBUILD del paquete oscar-os
 iso/               imagen en vivo + instalador (archiso): construir.sh, paquetes y archivos del sistema en vivo
+rpi/               imagen para tarjeta SD del Raspberry Pi 5 (Raspberry Pi OS Lite + Oscar OS)
 tests/             pruebas de Python y JavaScript
 tools/             generador de iconos de la demo y comprobación de nombres de paquete
-docs/              arquitectura, tienda, fase 2, prueba en Linux, imagen instalable y hoja de ruta
-.github/workflows/ en GitHub: pruebas en cada envío (pruebas.yml) y construcción de la imagen (imagen.yml)
+docs/              arquitectura, tienda, fase 2, prueba en Linux, imagen instalable, Raspberry Pi y hoja de ruta
+.github/workflows/ en GitHub: pruebas en cada envío (pruebas.yml) e imágenes para PC (imagen.yml) y Raspberry Pi 5 (imagen-rpi.yml)
 ```
 
 ## Licencias de terceros
