@@ -1,0 +1,25 @@
+name: Pruebas
+# En cada envío a GitHub, en Linux: las pruebas de Python y JavaScript y la sintaxis de los
+# scripts (make check), con un usuario normal. Después, las del instalador como root: debe
+# negarse a seguir, y las que recorren una instalación se omiten avisando.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Pruebas con un usuario normal (make check)
+        run: |
+          python3 --version
+          make check
+      - name: El instalador, ejecutado como root
+        run: sudo python3 -B -m unittest -v tests.test_installer

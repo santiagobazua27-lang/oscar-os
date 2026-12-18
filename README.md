@@ -259,8 +259,10 @@ Verificado en Windows 11 (Python 3.11, navegador Chromium del entorno de desarro
 - Los nombres de todos los paquetes del instalador, contra los repositorios oficiales de
   Debian 13, Ubuntu 24.04 y 26.04, Fedora 44, 45 y rawhide y Arch (`tools/comprobar_paquetes.py`,
   16 y 17-12-2026). Todos existen salvo hyprsunset fuera de Arch (Oscar usa entonces su filtro).
-- 194 pruebas de Python y 15 de JavaScript. Se omiten 2 en Windows: la terminal PTY y las
-  rutas de iconos POSIX. Los servicios nuevos (UDisks2, MPRIS, PackageKit, NetworkManager 802.1X,
+- 197 pruebas de Python y 15 de JavaScript. Se omiten 3 en Windows: la terminal PTY, las
+  rutas de iconos POSIX y la del instalador ejecutado como root. GitHub las ejecuta en Linux
+  en cada envío (`.github/workflows/pruebas.yml`): `make check` con un usuario normal y, como
+  root, la negativa del instalador a seguir. Los servicios nuevos (UDisks2, MPRIS, PackageKit, NetworkManager 802.1X,
   el agente de BlueZ, greetd, cliphist, grim…) se prueban con buses D-Bus, sockets u órdenes falsos. Las órdenes exactas de `nmcli`/`pactl` y las llamadas D-Bus a BlueZ
   se prueban con dobles. Las del servidor de avisos, con un bus falso. El instalador, contra
   `apt`/`dnf`/`pacman`, `sudo`, `make` y `flatpak` falsos que solo anotan lo que se les pide.
@@ -273,7 +275,7 @@ NetworkManager (también 802.1X y VPN), PipeWire, BlueZ y su agente, el servidor
 apps de verdad, hyprlock, hypridle, hyprsunset, grim/slurp, cliphist, UDisks2, UPower,
 power-profiles-daemon, PackageKit, MPRIS, greetd y la pantalla de inicio, gnome-keyring,
 portales, polkit, varios monitores, el instalador en una distribución real y la imagen
-instalable (no se ha construido).
+instalable (se construye en GitHub, pero aún no se ha arrancado).
 [docs/PRUEBA-EN-LINUX.md](docs/PRUEBA-EN-LINUX.md) tiene la lista para comprobarlo.
 
 ## Estructura
@@ -297,6 +299,7 @@ iso/               imagen en vivo + instalador (archiso): construir.sh, paquetes
 tests/             pruebas de Python y JavaScript
 tools/             generador de iconos de la demo y comprobación de nombres de paquete
 docs/              arquitectura, tienda, fase 2, prueba en Linux, imagen instalable y hoja de ruta
+.github/workflows/ en GitHub: pruebas en cada envío (pruebas.yml) y construcción de la imagen (imagen.yml)
 ```
 
 ## Licencias de terceros

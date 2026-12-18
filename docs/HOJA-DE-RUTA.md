@@ -6,7 +6,8 @@
   libflatpak (instalar, actualizar, desinstalar, cancelar, errores de red, polkit en
   «Todo el sistema»), terminal PTY, lanzamiento de `.desktop`, controles del sistema,
   acciones de energía y la sesión `cage`.
-- CI en Linux que ejecute `make check` y una prueba de integración con un repositorio
+- CI en Linux: hecho para `make check`, que GitHub ejecuta en cada envío
+  (`.github/workflows/pruebas.yml`). Falta una prueba de integración con un repositorio
   Flatpak local de prueba (sin depender de Flathub).
 
 ## Fase 2 — compositor para el mosaico nativo (en marcha)

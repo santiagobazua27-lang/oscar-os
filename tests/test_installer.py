@@ -16,6 +16,13 @@ BASH = shutil.which("bash")
 if BASH and "system32" in BASH.lower():   # el «bash» de WSL no sirve aquí
     BASH = None
 
+# El instalador se niega a seguir si lo ejecuta root, a propósito: pide sudo solo para lo que lo
+# necesita. Si las pruebas corren como root (en un contenedor, por ejemplo), las que recorren una
+# instalación no pueden pasar: se omiten avisando y se comprueba la negativa en su lugar.
+AS_ROOT = hasattr(os, "geteuid") and os.geteuid() == 0
+needs_normal_user = unittest.skipIf(
+    AS_ROOT, "como root el instalador se niega a seguir (a propósito): ejecuta las pruebas con un usuario normal")
+
 
 def all_names(family: str) -> set[str]:
     i = FAMILIES.index(family)
@@ -65,6 +72,14 @@ class InstallerTests(unittest.TestCase):
                               text=True, encoding="utf-8", timeout=180)
         return proc, self.log.read_text(encoding="utf-8")
 
+    @unittest.skipUnless(AS_ROOT, "solo cuando las pruebas se ejecutan como root")
+    def test_refuses_to_run_as_root(self):
+        proc, log = self.run_installer("--si", available=all_names("debian"))
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("sin sudo", proc.stderr)
+        self.assertEqual(log, "")
+
+    @needs_normal_user
     def test_debian_resolves_alternatives_and_reports_missing(self):
         missing = {"hyprlock", "hypridle", "hyprpolkitagent", "xdg-desktop-portal-hyprland", "gir1.2-webkit2-4.1"}
         proc, log = self.run_installer("--si", installed=("python3", "make", "fontconfig"),
@@ -83,6 +98,7 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("sudo make install PREFIX=/usr/local SESSIONDIR=/usr/share/wayland-sessions", log)
         self.assertIn("flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo", log)
 
+    @needs_normal_user
     def test_without_hyprland_falls_back_to_cage(self):
         proc, log = self.run_installer("--si", "--sin-flathub", available=all_names("debian") - {"hyprland"})
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -93,6 +109,7 @@ class InstallerTests(unittest.TestCase):
         self.assertNotIn("gir1.2-gtklayershell-0.1", install)
         self.assertNotIn("flatpak remote-add", log)
 
+    @needs_normal_user
     def test_fedora_and_arch_use_their_package_managers(self):
         proc, log = self.run_installer("--si", family_id="fedora", available=all_names("fedora"))
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -117,6 +134,7 @@ class InstallerTests(unittest.TestCase):
             self.assertNotEqual(proc.returncode, 0, args)
             self.assertEqual(log, "", args)
 
+    @needs_normal_user
     def test_unknown_distro_needs_manual_packages(self):
         proc, log = self.run_installer("--si", family_id="gentoo")
         self.assertNotEqual(proc.returncode, 0)
@@ -125,6 +143,7 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("make install PREFIX=/usr/local", log)
 
+    @needs_normal_user
     def test_answering_no_changes_nothing(self):
         proc, log = self.run_installer(available=all_names("debian"), stdin="n\n")
         self.assertEqual(proc.returncode, 1)
@@ -132,18 +151,21 @@ class InstallerTests(unittest.TestCase):
         self.assertNotIn("apt-get install", log)
         self.assertNotIn("make", log)
 
+    @needs_normal_user
     def test_uninstall(self):
         proc, log = self.run_installer("--desinstalar", "--prefijo", "/opt/oscar")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("sudo make uninstall PREFIX=/opt/oscar SESSIONDIR=/usr/share/wayland-sessions", log)
 
 
+    @needs_normal_user
     def test_undo_greeter_without_backups_only_disables_greetd(self):
         proc, log = self.run_installer("--quitar-pantalla-de-inicio")
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
         self.assertIn("systemctl disable greetd.service", log)
         self.assertIn("activa el tuyo", proc.stdout)
 
+    @needs_normal_user
     def test_greeter_option_adds_the_login_packages(self):
         proc, log = self.run_installer("--si", "--pantalla-de-inicio", "--sin-flathub", family_id="arch",
                                        installed=("python", "make"), available=all_names("arch"))
