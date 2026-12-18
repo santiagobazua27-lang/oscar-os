@@ -1,0 +1,8 @@
+# Paquetes que la imagen de Oscar OS añade al perfil «releng» de archiso.
+# oscar-os trae como dependencias Hyprland, NetworkManager, PipeWire, Flatpak, greetd, etc.
+oscar-os
+cliphist
+playerctl
+networkmanager-openvpn
+# terminal sencilla para el instalador (archinstall) de la sesión en vivo
+foot

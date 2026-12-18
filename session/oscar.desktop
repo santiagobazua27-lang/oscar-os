@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Oscar OS
+Comment=Escritorio Oscar OS: shell translúcido con mosaico, sobre el compositor cage
+Exec=oscar-session
+TryExec=oscar-session
+Type=Application
+DesktopNames=Oscar

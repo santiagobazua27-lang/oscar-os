@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 702" width="1248" height="702">
+  <rect width="1248" height="702" fill="#f4f5fa"/>
+  <rect x="0" y="0" width="1248" height="64" fill="#ffffff"/>
+  <circle cx="40" cy="32" r="14" fill="#7c6cff"/><text x="66" y="40" font-family="sans-serif" font-size="22" font-weight="700" fill="#1b1f33">Ritmo</text>
+  <rect x="0" y="64" width="250" height="638" fill="#ffffff" opacity=".7"/>
+  <rect x="24" y="100" width="122" height="22" rx="8" fill="#7c6cff" opacity="1"/>
+  <rect x="24" y="152" width="142" height="22" rx="8" fill="#8088a6" opacity="0.35"/>
+  <rect x="24" y="204" width="187" height="22" rx="8" fill="#8088a6" opacity="0.35"/>
+  <rect x="24" y="256" width="151" height="22" rx="8" fill="#8088a6" opacity="0.35"/>
+  <rect x="24" y="308" width="181" height="22" rx="8" fill="#8088a6" opacity="0.35"/>
+  <rect x="24" y="360" width="123" height="22" rx="8" fill="#8088a6" opacity="0.35"/>
+  <rect x="282" y="96" width="934" height="170" rx="18" fill="#ffffff"/>
+  <polyline points="312,188 342,177 372,145 402,141 432,159 462,178 492,200 522,142 552,170 582,176 612,177 642,140 672,130 702,194 732,198 762,195 792,203 822,136 852,203 882,186 912,141 942,162 972,193 1002,154 1032,203 1062,154 1092,140 1122,199 1152,197 1182,202" fill="none" stroke="#7c6cff" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="282" y="286" width="934" height="170" rx="18" fill="#ffffff"/>
+  <polyline points="312,346 342,390 372,328 402,322 432,357 462,356 492,333 522,379 552,362 582,388 612,349 642,381 672,328 702,377 732,376 762,334 792,352 822,361 852,374 882,361 912,372 942,384 972,360 1002,319 1032,357 1062,326 1092,325 1122,366 1152,372 1182,377" fill="none" stroke="#22c3b5" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="282" y="476" width="934" height="170" rx="18" fill="#ffffff"/>
+  <polyline points="312,526 342,508 372,564 402,571 432,515 462,552 492,555 522,532 552,560 582,567 612,577 642,563 672,540 702,548 732,536 762,545 792,522 822,522 852,528 882,553 912,540 942,507 972,567 1002,514 1032,531 1062,534 1092,584 1122,526 1152,545 1182,507" fill="none" stroke="#7c6cff" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="762" y="644" width="462" height="40" rx="20" fill="#000" opacity=".55"/>
+  <text x="993" y="670" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#ffd27a">Captura ilustrativa · catálogo de demostración</text>
+</svg>

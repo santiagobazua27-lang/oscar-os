@@ -1,0 +1,29 @@
+# Paquete de Oscar OS para Arch Linux. Lo usa iso/construir.sh para la imagen; también sirve
+# para instalar Oscar OS en un Arch ya instalado:  cd packaging/arch && makepkg -si
+# Se empaqueta el árbol del proyecto tal cual (no hay nada que compilar: Python, HTML, CSS y JS).
+pkgname=oscar-os
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Escritorio Oscar OS: shell translúcido en mosaico sobre Hyprland, con tienda de apps Flatpak'
+arch=('any')
+url='https://flathub.org'   # todavía no tiene web propia
+license=('LicenseRef-OscarOS')
+depends=(
+  python python-gobject gtk3 webkit2gtk-4.1 gtk-layer-shell
+  hyprland hyprlock hypridle hyprsunset xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent dbus
+  cage greetd gnome-keyring
+  networkmanager pipewire pipewire-pulse wireplumber libpulse bluez bluez-utils brightnessctl upower
+  power-profiles-daemon udisks2 grim slurp wl-clipboard flatpak packagekit
+  inter-font noto-fonts-emoji ttf-jetbrains-mono
+)
+optdepends=(
+  'cliphist: historial del portapapeles (Super+V)'
+  'playerctl: teclas de música aunque oscard no responda'
+  'networkmanager-openvpn: VPN con archivos .ovpn'
+  'chromium: sesión clásica «Oscar OS» con cage'
+)
+
+package() {
+  cd "$startdir/../.."
+  make install DESTDIR="$pkgdir" PREFIX=/usr SESSIONDIR=/usr/share/wayland-sessions
+}

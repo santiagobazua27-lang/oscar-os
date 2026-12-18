@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 702" width="1248" height="702">
+  <rect width="1248" height="702" fill="#11152a"/>
+  <rect x="0" y="0" width="1248" height="64" fill="#1a1f38"/>
+  <circle cx="40" cy="32" r="14" fill="#22c3b5"/><text x="66" y="40" font-family="sans-serif" font-size="22" font-weight="700" fill="#eef0f8">Pulso</text>
+  <rect x="0" y="64" width="250" height="638" fill="#1a1f38" opacity=".7"/>
+  <rect x="24" y="100" width="166" height="22" rx="8" fill="#22c3b5" opacity="1"/>
+  <rect x="24" y="152" width="151" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="204" width="177" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="256" width="144" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="308" width="162" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="360" width="177" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="282" y="96" width="934" height="170" rx="18" fill="#1a1f38"/>
+  <polyline points="312,158 342,185 372,134 402,150 432,195 462,180 492,172 522,178 552,134 582,156 612,155 642,143 672,141 702,200 732,139 762,168 792,204 822,161 852,200 882,197 912,155 942,160 972,138 1002,158 1032,142 1062,154 1092,201 1122,138 1152,153 1182,196" fill="none" stroke="#22c3b5" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="282" y="286" width="934" height="170" rx="18" fill="#1a1f38"/>
+  <polyline points="312,317 342,389 372,390 402,348 432,381 462,366 492,365 522,387 552,361 582,368 612,351 642,375 672,372 702,349 732,386 762,379 792,358 822,351 852,372 882,358 912,384 942,342 972,366 1002,317 1032,349 1062,365 1092,351 1122,368 1152,386 1182,350" fill="none" stroke="#8bd346" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="282" y="476" width="934" height="170" rx="18" fill="#1a1f38"/>
+  <polyline points="312,565 342,579 372,541 402,529 432,522 462,573 492,548 522,532 552,571 582,506 612,570 642,579 672,562 702,541 732,550 762,580 792,546 822,508 852,511 882,525 912,562 942,539 972,519 1002,525 1032,562 1062,575 1092,553 1122,515 1152,576 1182,548" fill="none" stroke="#22c3b5" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="762" y="644" width="462" height="40" rx="20" fill="#000" opacity=".55"/>
+  <text x="993" y="670" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#ffd27a">Captura ilustrativa · catálogo de demostración</text>
+</svg>

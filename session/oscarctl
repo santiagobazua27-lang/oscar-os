@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# oscarctl — control de Oscar OS desde la línea de órdenes y los atajos de Hyprland.
+self="$(readlink -f "${BASH_SOURCE[0]}")"
+libdir="${OSCAR_LIBDIR:-$(cd "$(dirname "$self")/.." && pwd)}"
+PYTHONPATH="$libdir${PYTHONPATH:+:$PYTHONPATH}" exec "${OSCAR_PYTHON:-python3}" -m oscard.ctl "$@"

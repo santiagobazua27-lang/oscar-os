@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# oscar-configurar-inicio — configura greetd para usar la pantalla de inicio de Oscar (como root).
+# Lo usan scripts/instalar.sh --pantalla-de-inicio y el instalador de la imagen (archinstall).
+#
+#   oscar-configurar-inicio ORDEN_DE_LA_PANTALLA     p. ej. /usr/bin/oscar-greeter-session
+#
+# * /etc/greetd/config.toml: se guarda una copia «.antes-de-oscar» y se conserva el usuario
+#   con el que la distribución arranca la pantalla de inicio (por defecto «greeter»).
+# * /etc/pam.d/greetd: si nadie lo ha hecho ya, se añade pam_gnome_keyring para que el
+#   llavero se desbloquee con la contraseña de entrada (con copia «.antes-de-oscar»).
+# No activa ni desactiva servicios: eso lo decide quien lo llama.
+set -euo pipefail
+
+cmd="${1:?uso: oscar-configurar-inicio ORDEN_DE_LA_PANTALLA}"
+[[ "$cmd" =~ ^/[A-Za-z0-9._/-]+$ && "$cmd" != *..* ]] || { echo "orden no válida: $cmd" >&2; exit 2; }
+[[ $EUID -eq 0 ]] || { echo "oscar-configurar-inicio: hace falta ser root" >&2; exit 1; }
+
+conf=/etc/greetd/config.toml
+pam=/etc/pam.d/greetd
+guser=greeter
+if [[ -f $conf ]]; then
+  found="$(sed -n '/^\[default_session\]/,/^\[/s/^[[:space:]]*user[[:space:]]*=[[:space:]]*"\{0,1\}\([A-Za-z0-9_.-]*\)"\{0,1\}.*/\1/p' "$conf" | head -n1)"
+  [[ -n $found ]] && guser="$found"
+  [[ -f $conf.antes-de-oscar ]] || cp -p "$conf" "$conf.antes-de-oscar"
+fi
+[[ "$guser" =~ ^[a-z_][a-z0-9_.-]{0,31}$ ]] || { echo "usuario de greetd no válido: $guser" >&2; exit 1; }
+id "$guser" >/dev/null 2>&1 || { echo "no existe el usuario «$guser» de greetd" >&2; exit 1; }
+
+install -d -m 0755 /etc/greetd
+cat >"$conf" <<TOML
+# Pantalla de inicio de Oscar OS (la escribió oscar-configurar-inicio).
+# La configuración anterior, si había, está en config.toml.antes-de-oscar.
+[terminal]
+vt = 1
+
+[default_session]
+command = "$cmd"
+user = "$guser"
+TOML
+chmod 644 "$conf"
+install -d -o "$guser" -m 0700 /var/cache/oscar-greeter
+
+if [[ -f $pam ]] && { compgen -G "/usr/lib*/security/pam_gnome_keyring.so" >/dev/null \
+                      || compgen -G "/usr/lib/*/security/pam_gnome_keyring.so" >/dev/null; }; then
+  if ! grep -qs pam_gnome_keyring "$pam" /etc/pam.d/common-auth /etc/pam.d/system-login /etc/pam.d/system-auth; then
+    [[ -f $pam.antes-de-oscar ]] || cp -p "$pam" "$pam.antes-de-oscar"
+    printf 'auth       optional     pam_gnome_keyring.so\nsession    optional     pam_gnome_keyring.so auto_start\n' >>"$pam"
+    echo "Llavero: se desbloqueará al iniciar sesión (añadido a $pam)."
+  fi
+fi
+echo "greetd usará la pantalla de inicio de Oscar (usuario «$guser»)."

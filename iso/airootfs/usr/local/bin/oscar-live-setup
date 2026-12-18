@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Prepara la sesión en vivo de la imagen de Oscar OS (solo se ejecuta en el USB, nunca en un
+# sistema instalado): usuario «oscar» sin contraseña, sudo sin contraseña para poder instalar,
+# y ajustes de Oscar sin bloqueo automático (no hay contraseña con la que desbloquear).
+set -euo pipefail
+id oscar >/dev/null 2>&1 || useradd -m -G wheel -s /bin/bash -c "Oscar (en vivo)" oscar
+passwd -d oscar >/dev/null
+install -m 0440 /dev/stdin /etc/sudoers.d/oscar-live <<<'oscar ALL=(ALL:ALL) NOPASSWD: ALL'
+install -d -o oscar -g oscar -m 0755 /home/oscar/.config /home/oscar/.config/oscar-os
+cat >/home/oscar/.config/oscar-os/settings.json <<'JSON'
+{"lockAfter": 0, "suspendAfter": 0, "firstRunDone": true,
+ "dockPinned": ["oscar-instalar.desktop", "files", "terminal", "store", "settings"]}
+JSON
+chown oscar:oscar /home/oscar/.config/oscar-os/settings.json

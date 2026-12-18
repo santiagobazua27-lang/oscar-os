@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# oscar-session — sesión Wayland de Oscar OS.
+#
+# Lo lanza el gestor de sesiones (GDM, SDDM, greetd…) a través de
+# /usr/share/wayland-sessions/oscar.desktop, o a mano desde una TTY.
+# Arranca el compositor kiosco «cage» y, dentro de él, oscar-session-inner
+# (oscard + el shell en un navegador a pantalla completa).
+set -euo pipefail
+
+OSCAR_DEFAULT_LIBDIR=/usr/lib/oscar-os   # «make install» reescribe esta línea
+
+self="$(readlink -f "${BASH_SOURCE[0]}")"
+here="$(cd "$(dirname "$self")" && pwd)"
+if [[ -n "${OSCAR_LIBDIR:-}" ]]; then
+  libdir="$OSCAR_LIBDIR"
+elif [[ -d "$here/../oscard" ]]; then
+  libdir="$(cd "$here/.." && pwd)"            # ejecutado desde el código fuente
+else
+  libdir="$OSCAR_DEFAULT_LIBDIR"
+fi
+export OSCAR_LIBDIR="$libdir"
+
+export XDG_CURRENT_DESKTOP=Oscar
+export XDG_SESSION_DESKTOP=oscar
+export XDG_SESSION_TYPE=wayland
+export OSCAR_SESSION=1
+export MOZ_ENABLE_WAYLAND=1
+
+# Apps de Flatpak en los menús (lo hace normalmente /etc/profile.d/flatpak.sh).
+flatpak_dirs="${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/exports/share:/var/lib/flatpak/exports/share"
+case ":${XDG_DATA_DIRS:-}:" in
+  *"/flatpak/exports/share"*) ;;
+  *) export XDG_DATA_DIRS="$flatpak_dirs:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
+esac
+
+if ! command -v cage >/dev/null 2>&1; then
+  echo "oscar-session: falta «cage» (compositor kiosco Wayland). Instálalo con el gestor de paquetes." >&2
+  exit 1
+fi
+
+# -d: sin decoraciones del lado del cliente si es posible; -s: permite cambiar de VT.
+exec cage -d -s -- "$libdir/session/oscar-session-inner"

@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# oscar-hyprland-start — lo ejecuta Hyprland al arrancar (exec-once / hyprland.start).
+# Arranca oscard conectado al IPC de Hyprland y el anfitrión de las superficies del shell.
+# Si cualquiera de los dos termina, se detiene el otro («Cerrar sesión» sale de Hyprland).
+set -uo pipefail
+
+libdir="${OSCAR_LIBDIR:?OSCAR_LIBDIR no definido: usa oscar-hyprland-session}"
+python="${OSCAR_PYTHON:-python3}"
+rundir="${XDG_RUNTIME_DIR:-/tmp/oscar-$UID}/oscar-os"
+mkdir -p "$rundir" && chmod 700 "$rundir"
+url_file="$rundir/url"
+rm -f "$url_file"
+
+# Los servicios que arranca D-Bus o systemd (portales, notificaciones) necesitan el entorno de la sesión.
+if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+  dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
+    HYPRLAND_INSTANCE_SIGNATURE >/dev/null 2>&1 || true
+fi
+
+# Llavero (contraseñas guardadas de navegadores y apps). Si se entró por la pantalla de inicio de Oscar
+# con PAM configurado, ya está en marcha y desbloqueado; si no, se arranca aquí y se desbloquea la
+# primera vez que una app lo necesite.
+if command -v gnome-keyring-daemon >/dev/null 2>&1; then
+  gnome-keyring-daemon --start --components=secrets >/dev/null 2>&1 || true
+fi
+
+# Agente de polkit: la ventana que pide la contraseña de administrador (instalar, montar discos…).
+if ! systemctl --user start hyprpolkitagent.service >/dev/null 2>&1; then
+  for agent in /usr/lib/hyprpolkitagent/hyprpolkitagent /usr/libexec/hyprpolkitagent \
+               /usr/libexec/polkit-mate-authentication-agent-1 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 \
+               /usr/libexec/polkit-gnome-authentication-agent-1 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 \
+               /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1 /usr/libexec/kf6/polkit-kde-authentication-agent-1 \
+               /usr/bin/lxpolkit /usr/bin/lxqt-policykit-agent; do
+    if [[ -x "$agent" ]]; then "$agent" >/dev/null 2>&1 & break; fi
+  done
+fi
+
+# Registro de la sesión (para diagnosticar): ~/.local/state/oscar-os/sesion.log, solo legible por ti.
+# Se conserva el de la sesión anterior. oscard no escribe aquí el token de acceso.
+logdir="${XDG_STATE_HOME:-$HOME/.local/state}/oscar-os"
+mkdir -p "$logdir" && chmod 700 "$logdir"
+[[ -f "$logdir/sesion.log" ]] && mv -f "$logdir/sesion.log" "$logdir/sesion-anterior.log"
+( umask 077 && : >"$logdir/sesion.log" )
+exec >>"$logdir/sesion.log" 2>&1
+echo "== $(date '+%F %T') Oscar OS (Hyprland) — $(Hyprland --version 2>/dev/null | head -n1)"
+
+# Luz nocturna (hyprsunset): oscard la ajusta por IPC según Ajustes → Pantallas.
+if command -v hyprsunset >/dev/null 2>&1; then
+  hyprsunset >/dev/null 2>&1 &
+fi
+# (El historial del portapapeles, wl-paste --watch cliphist store, lo arranca oscard si está activado en Ajustes.)
+
+cd "$libdir" || exit 1
+# oscard: shell, IPC de Hyprland, notificaciones de las apps (D-Bus) y bloqueo/reposo (hyprlock/hypridle).
+"$python" -m oscard --port 0 --url-file "$url_file" --compositor hyprland --notifications on &
+oscard_pid=$!
+for _ in $(seq 1 150); do
+  [[ -s "$url_file" ]] && break
+  kill -0 "$oscard_pid" 2>/dev/null || { echo "oscar-hyprland-start: oscard no arrancó" >&2; exit 1; }
+  sleep 0.1
+done
+
+OSCAR_URL_FILE="$url_file" "$python" "$libdir/shellhost/oscar_shell_host.py" --surfaces &
+host_pid=$!
+
+while kill -0 "$oscard_pid" 2>/dev/null && kill -0 "$host_pid" 2>/dev/null; do
+  sleep 1
+done
+kill "$host_pid" "$oscard_pid" 2>/dev/null
+wait

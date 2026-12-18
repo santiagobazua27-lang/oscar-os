@@ -1,0 +1,6 @@
+{
+  "name": "oscar-shell",
+  "private": true,
+  "type": "module",
+  "description": "Módulos ES del shell de Oscar OS. Sin dependencias ni paso de compilación; este archivo solo permite ejecutar las pruebas con node --test."
+}

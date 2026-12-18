@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Instala Oscar OS en el disco con archinstall, el instalador oficial de Arch Linux.
+# Oscar ya ha elegido sus paquetes y servicios (archinstall.json); el disco, el idioma, el
+# usuario y la contraseña los eliges tú en las preguntas de archinstall.
+set -euo pipefail
+cat <<'TXT'
+
+  Instalar Oscar OS
+  =================
+  Se abrirá archinstall, el instalador oficial de Arch Linux, con los paquetes de Oscar ya elegidos.
+  Tú decides el disco (¡se borrará lo que elijas!), el idioma, la zona horaria, tu usuario y tu contraseña.
+  Consejo: en «Profile» deja «Minimal»: el escritorio lo pone Oscar OS.
+
+TXT
+read -r -p "¿Empezar? [s/N] " answer
+[[ "$answer" =~ ^[sSyY]$ ]] || exit 0
+if sudo archinstall --config /usr/share/oscar-os-live/archinstall.json; then
+  echo; echo "Instalación terminada. Reinicia el equipo y quita el USB."
+else
+  echo; echo "archinstall no terminó bien: revisa el mensaje de arriba (nada se da por instalado)."
+fi
+read -r -p "Pulsa Intro para cerrar…" _

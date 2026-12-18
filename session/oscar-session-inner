@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# oscar-session-inner — se ejecuta DENTRO de cage.
+#
+# 1. Arranca oscard en un puerto aleatorio de 127.0.0.1 y espera su URL de acceso.
+# 2. Abre el shell en un navegador en modo kiosco. La URL con el token no se pasa
+#    por la línea de órdenes (visible para otros usuarios en /proc): el navegador
+#    abre un lanzador HTML en $XDG_RUNTIME_DIR (permisos 0700) que redirige.
+# 3. Si oscard o el navegador terminan, termina la sesión («Cerrar sesión» hace
+#    que oscard salga).
+set -uo pipefail
+
+libdir="${OSCAR_LIBDIR:?OSCAR_LIBDIR no definido: usa oscar-session}"
+python="${OSCAR_PYTHON:-python3}"
+rundir="${XDG_RUNTIME_DIR:-/tmp/oscar-$UID}/oscar-os"
+mkdir -p "$rundir" && chmod 700 "$rundir"
+url_file="$rundir/url"
+launcher="$rundir/abrir.html"
+rm -f "$url_file" "$launcher"
+
+cd "$libdir" || exit 1
+"$python" -m oscard --port 0 --url-file "$url_file" &
+oscard_pid=$!
+
+for _ in $(seq 1 150); do
+  [[ -s "$url_file" ]] && break
+  if ! kill -0 "$oscard_pid" 2>/dev/null; then
+    echo "oscar-session: oscard no pudo arrancar" >&2
+    exit 1
+  fi
+  sleep 0.1
+done
+url="$(head -n1 "$url_file")"
+umask 077
+printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s"><title>Oscar OS</title>\n' "$url" > "$launcher"
+
+profile="${XDG_CACHE_HOME:-$HOME/.cache}/oscar-os/shell-profile"
+mkdir -p "$profile"
+
+browser=()
+for candidate in ${OSCAR_BROWSER:-} chromium chromium-browser google-chrome-stable brave-browser microsoft-edge-stable; do
+  if command -v "$candidate" >/dev/null 2>&1; then
+    browser=("$candidate" --kiosk --app="file://$launcher" --user-data-dir="$profile"
+             --no-first-run --no-default-browser-check --noerrdialogs --disable-session-crashed-bubble
+             --disable-features=Translate --password-store=basic --ozone-platform=wayland --class=oscar-shell)
+    break
+  fi
+done
+if [[ ${#browser[@]} -eq 0 ]] && command -v firefox >/dev/null 2>&1; then
+  browser=(firefox --kiosk --new-instance --profile "$profile" "file://$launcher")
+fi
+if [[ ${#browser[@]} -eq 0 ]]; then
+  echo "oscar-session: no hay navegador compatible (Chromium o Firefox)" >&2
+  kill "$oscard_pid"
+  exit 1
+fi
+
+"${browser[@]}" &
+browser_pid=$!
+
+while kill -0 "$oscard_pid" 2>/dev/null && kill -0 "$browser_pid" 2>/dev/null; do
+  sleep 1
+done
+kill "$browser_pid" "$oscard_pid" 2>/dev/null
+wait
+rm -f "$launcher"

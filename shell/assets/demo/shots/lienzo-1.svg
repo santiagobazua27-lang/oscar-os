@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 702" width="1248" height="702">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a5c"/><stop offset="1" stop-color="#f2609e"/></linearGradient></defs>
+  <rect width="1248" height="702" fill="#11152a"/>
+  <rect x="0" y="0" width="1248" height="64" fill="#1a1f38"/>
+  <circle cx="40" cy="32" r="14" fill="#ff7a5c"/><text x="66" y="40" font-family="sans-serif" font-size="22" font-weight="700" fill="#eef0f8">Lienzo</text>
+  <rect x="0" y="64" width="250" height="638" fill="#1a1f38" opacity=".7"/>
+  <rect x="24" y="100" width="173" height="22" rx="8" fill="#ff7a5c" opacity="1"/>
+  <rect x="24" y="152" width="160" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="204" width="123" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="256" width="151" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="308" width="126" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="360" width="160" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="282" y="96" width="934" height="574" rx="18" fill="url(#a)" opacity=".9"/>
+  <circle cx="473" cy="370" r="39" fill="#fff" opacity="0.70"/>
+  <circle cx="408" cy="503" r="70" fill="#fff" opacity="0.76"/>
+  <circle cx="872" cy="629" r="87" fill="#fff" opacity="0.57"/>
+  <circle cx="1042" cy="615" r="54" fill="#fff" opacity="0.72"/>
+  <circle cx="806" cy="532" r="88" fill="#fff" opacity="0.71"/>
+  <circle cx="560" cy="454" r="66" fill="#fff" opacity="0.33"/>
+  <circle cx="980" cy="515" r="62" fill="#fff" opacity="0.44"/>
+  <circle cx="344" cy="315" r="53" fill="#fff" opacity="0.75"/>
+  <rect x="762" y="644" width="462" height="40" rx="20" fill="#000" opacity=".55"/>
+  <text x="993" y="670" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#ffd27a">Captura ilustrativa · catálogo de demostración</text>
+</svg>

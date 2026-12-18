@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Oscar OS (Hyprland)
+Comment=Oscar OS con mosaico nativo: las apps nativas y las de Oscar comparten el mosaico de Hyprland
+Exec=oscar-hyprland-session
+TryExec=oscar-hyprland-session
+Type=Application
+DesktopNames=Oscar;Hyprland

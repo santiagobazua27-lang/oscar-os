@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oscar OS — Iniciar sesión</title>
+  <link rel="stylesheet" href="greeter.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <header class="top">
+    <div class="clock"><div id="time">--:--</div><div id="date"></div></div>
+  </header>
+  <main class="card" id="card" aria-live="polite">
+    <img class="logo" src="../assets/brand/oscar-mark-512.png" alt="Oscar OS" />
+    <div id="users" class="users" role="radiogroup" aria-label="Usuarios"></div>
+    <form id="form" autocomplete="off">
+      <h1 id="who">Hola</h1>
+      <label class="field" id="pw-field">
+        <input id="password" type="password" placeholder="Contraseña" aria-label="Contraseña" autofocus />
+        <button type="submit" id="go" aria-label="Entrar">→</button>
+      </label>
+      <label class="field hidden" id="extra-field">
+        <input id="extra" type="text" aria-label="Dato adicional" />
+        <button type="button" id="extra-go" aria-label="Enviar">→</button>
+      </label>
+      <p id="msg" class="msg" role="alert"></p>
+    </form>
+  </main>
+  <footer class="bottom">
+    <label class="session"><span>Sesión</span><select id="session" aria-label="Sesión"></select></label>
+    <span class="grow"></span>
+    <span id="sim" class="sim hidden">Simulación (sin greetd): la contraseña es «oscar1234»</span>
+    <button class="round" id="reboot" title="Reiniciar" aria-label="Reiniciar">⟳</button>
+    <button class="round" id="poweroff" title="Apagar" aria-label="Apagar">⏻</button>
+  </footer>
+  <script src="greeter.js"></script>
+</body>
+</html>

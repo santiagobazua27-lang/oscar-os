@@ -1,0 +1,163 @@
+{
+  "_comment": "Catálogo de DEMOSTRACIÓN de Oscar OS. Apps ficticias: ninguna existe ni se instala de verdad. Las capturas son ilustraciones generadas por tools/gen_demo_assets.py.",
+  "featured": ["org.oscaros.Demo.Lienzo", "org.oscaros.Demo.Orbita", "org.oscaros.Demo.Codice"],
+  "sections": [
+    {"id": "featured", "title": "Destacadas de la demo", "apps": ["org.oscaros.Demo.Lienzo", "org.oscaros.Demo.Orbita", "org.oscaros.Demo.Codice", "org.oscaros.Demo.Ritmo", "org.oscaros.Demo.Pixel", "org.oscaros.Demo.Aula"]},
+    {"id": "tests", "title": "Para probar la tienda", "apps": ["org.oscaros.Demo.Fallo", "org.oscaros.Demo.Lento", "org.oscaros.Demo.Notas"]},
+    {"id": "new", "title": "Novedades", "apps": ["org.oscaros.Demo.Pulso", "org.oscaros.Demo.Correo", "org.oscaros.Demo.Jaque", "org.oscaros.Demo.Cifras", "org.oscaros.Demo.Paso"]}
+  ],
+  "apps": [
+    {
+      "id": "org.oscaros.Demo.Lienzo", "name": "Lienzo", "glyph": "brush", "colors": ["#ff7a5c", "#f2609e"],
+      "summary": "Pinta, retoca y combina imágenes por capas",
+      "developer": "Estudio Demo", "license": "GPL-3.0-or-later", "free": true,
+      "categories": ["graphics"], "version": "2.4.0", "download_size": 48234496, "installed_size": 167772160,
+      "screens": 2, "layout": "canvas",
+      "description": [
+        {"type": "p", "text": "Lienzo es una app ficticia del catálogo de demostración de Oscar OS. Sirve para enseñar cómo se ve la ficha de una app de gráficos."},
+        {"type": "ul", "items": ["Capas, máscaras y modos de fusión", "Pinceles sensibles a la presión", "Exportación a PNG, WebP y SVG"]}
+      ],
+      "permissions": [{"level": "medium", "text": "Acceso a carpetas personales concretas"}],
+      "releases": [{"version": "2.4.0", "date": 1764547200, "notes": [{"type": "p", "text": "Nuevo panel de capas y mejoras de rendimiento (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Notas", "name": "Notas Claras", "glyph": "note", "colors": ["#f5a524", "#ff7a5c"],
+      "summary": "Notas rápidas con etiquetas y búsqueda instantánea",
+      "developer": "Colectivo Demo", "license": "MIT", "free": true,
+      "categories": ["office"], "version": "1.3.0", "preinstalled": "1.2.0", "download_size": 6291456, "installed_size": 18874368,
+      "screens": 1, "layout": "list",
+      "description": [
+        {"type": "p", "text": "App ficticia preinstalada en la demo con una actualización pendiente (1.2.0 → 1.3.0), para probar el botón «Actualizar»."}
+      ],
+      "permissions": [{"level": "low", "text": "Sin permisos especiales destacados"}],
+      "releases": [{"version": "1.3.0", "date": 1765152000, "notes": [{"type": "ul", "items": ["Etiquetas de colores", "Búsqueda más rápida"]}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Ritmo", "name": "Ritmo", "glyph": "music", "colors": ["#7c6cff", "#22c3b5"],
+      "summary": "Reproductor de música ligero con listas inteligentes",
+      "developer": "Sonidos Demo", "license": "GPL-2.0-or-later", "free": true,
+      "categories": ["audiovideo"], "version": "3.1.2", "preinstalled": "3.1.2", "download_size": 15728640, "installed_size": 52428800,
+      "screens": 2, "layout": "player",
+      "description": [
+        {"type": "p", "text": "App ficticia preinstalada y al día en la demo: sirve para probar «Desinstalar»."}
+      ],
+      "permissions": [{"level": "low", "text": "Reproducción y grabación de audio"}, {"level": "medium", "text": "Acceso a carpetas personales concretas"}],
+      "releases": [{"version": "3.1.2", "date": 1762905600, "notes": [{"type": "p", "text": "Correcciones menores (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Orbita", "name": "Órbita", "glyph": "planet", "colors": ["#22c3b5", "#3b6cff"],
+      "summary": "Planetario interactivo para explorar el cielo nocturno",
+      "developer": "Observatorio Demo", "license": "GPL-3.0-or-later", "free": true,
+      "categories": ["science", "education"], "version": "0.9.1", "download_size": 73400320, "installed_size": 209715200,
+      "screens": 2, "layout": "sky",
+      "description": [
+        {"type": "p", "text": "Explora constelaciones y planetas en tiempo real. App ficticia del catálogo de demostración."},
+        {"type": "ul", "items": ["Más de 100 000 estrellas", "Modo nocturno rojo", "Simulación de eclipses"]}
+      ],
+      "permissions": [{"level": "low", "text": "Acceso a la red"}],
+      "releases": [{"version": "0.9.1", "date": 1763510400, "notes": [{"type": "p", "text": "Catálogo de estrellas ampliado (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Codice", "name": "Códice", "glyph": "code", "colors": ["#1e2340", "#7c6cff"],
+      "summary": "Editor de código rápido con resaltado y terminal integrada",
+      "developer": "Taller Demo", "license": "MIT", "free": true,
+      "categories": ["development"], "version": "5.0.3", "download_size": 94371840, "installed_size": 314572800,
+      "screens": 2, "layout": "editor",
+      "description": [
+        {"type": "p", "text": "Editor ficticio del catálogo de demostración, con permisos amplios para mostrar avisos de riesgo."}
+      ],
+      "permissions": [{"level": "high", "text": "Acceso a tu carpeta personal"}, {"level": "low", "text": "Acceso a la red"}],
+      "releases": [{"version": "5.0.3", "date": 1765065600, "notes": [{"type": "p", "text": "Mejor rendimiento con archivos grandes (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Correo", "name": "Correo Sereno", "glyph": "mail", "colors": ["#3b6cff", "#7c6cff"],
+      "summary": "Cliente de correo con bandeja unificada",
+      "developer": "Mensajes Demo", "license": "GPL-3.0-or-later", "free": true,
+      "categories": ["network", "office"], "version": "2.2.0", "download_size": 31457280, "installed_size": 104857600,
+      "screens": 1, "layout": "mail",
+      "description": [{"type": "p", "text": "Cliente de correo ficticio del catálogo de demostración."}],
+      "permissions": [{"level": "medium", "text": "Acceso al llavero de contraseñas"}, {"level": "low", "text": "Acceso a la red"}],
+      "releases": [{"version": "2.2.0", "date": 1764201600, "notes": [{"type": "p", "text": "Bandeja unificada (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Pixel", "name": "Píxel Errante", "glyph": "game", "colors": ["#f2609e", "#f5a524"],
+      "summary": "Plataformas retro con niveles hechos a mano",
+      "developer": "Arcade Demo", "license": "Propietaria", "free": false,
+      "categories": ["game"], "version": "1.0.4", "download_size": 125829120, "installed_size": 262144000,
+      "screens": 2, "layout": "game",
+      "description": [{"type": "p", "text": "Juego ficticio del catálogo de demostración, con licencia propietaria para mostrar esa indicación."}],
+      "permissions": [{"level": "low", "text": "Reproducción y grabación de audio"}],
+      "releases": [{"version": "1.0.4", "date": 1761955200, "notes": [{"type": "p", "text": "Nuevo nivel secreto (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Jaque", "name": "Jaque", "glyph": "chess", "colors": ["#2b2f45", "#8a93b8"],
+      "summary": "Ajedrez con análisis de partidas y tutoriales",
+      "developer": "Club Demo", "license": "GPL-3.0-or-later", "free": true,
+      "categories": ["game", "education"], "version": "4.2.0", "download_size": 20971520, "installed_size": 62914560,
+      "screens": 0,
+      "description": [{"type": "p", "text": "App ficticia sin capturas, para comprobar cómo se muestra una ficha sin imágenes."}],
+      "permissions": [{"level": "low", "text": "Sin permisos especiales destacados"}],
+      "releases": [{"version": "4.2.0", "date": 1760918400, "notes": []}]
+    },
+    {
+      "id": "org.oscaros.Demo.Pulso", "name": "Pulso", "glyph": "pulse", "colors": ["#22c3b5", "#8bd346"],
+      "summary": "Monitor de recursos: CPU, memoria, disco y red",
+      "developer": "Sistemas Demo", "license": "GPL-3.0-or-later", "free": true,
+      "categories": ["system", "utility"], "version": "1.6.0", "download_size": 4194304, "installed_size": 12582912,
+      "screens": 1, "layout": "monitor",
+      "description": [{"type": "p", "text": "Monitor de recursos ficticio del catálogo de demostración."}],
+      "permissions": [{"level": "medium", "text": "Acceso a archivos del sistema (solo lectura)"}],
+      "releases": [{"version": "1.6.0", "date": 1765584000, "notes": [{"type": "p", "text": "Gráficas de red (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Aula", "name": "Aula Abierta", "glyph": "cards", "colors": ["#8bd346", "#22c3b5"],
+      "summary": "Tarjetas de estudio con repetición espaciada",
+      "developer": "Escuela Demo", "license": "AGPL-3.0-or-later", "free": true,
+      "categories": ["education"], "version": "2.0.1", "download_size": 10485760, "installed_size": 31457280,
+      "screens": 1, "layout": "cards",
+      "description": [{"type": "p", "text": "App de estudio ficticia del catálogo de demostración."}],
+      "permissions": [{"level": "low", "text": "Acceso a la red"}],
+      "releases": [{"version": "2.0.1", "date": 1764720000, "notes": [{"type": "p", "text": "Sincronización opcional (notas de ejemplo)."}]}]
+    },
+    {
+      "id": "org.oscaros.Demo.Cifras", "name": "Cifras", "glyph": "grid", "colors": ["#3ad29f", "#22c3b5"],
+      "summary": "Hoja de cálculo sencilla para el día a día",
+      "developer": "Oficina Demo", "license": "MPL-2.0", "free": true,
+      "categories": ["office"], "version": "0.7.0", "download_size": 12582912, "installed_size": 41943040,
+      "screens": 0,
+      "description": [{"type": "p", "text": "Hoja de cálculo ficticia del catálogo de demostración."}],
+      "permissions": [{"level": "medium", "text": "Acceso a la carpeta Documentos"}],
+      "releases": [{"version": "0.7.0", "date": 1763942400, "notes": []}]
+    },
+    {
+      "id": "org.oscaros.Demo.Paso", "name": "Paso a Paso", "glyph": "steps", "colors": ["#ff7a5c", "#f5a524"],
+      "summary": "Registra paseos y rutinas de estiramiento",
+      "developer": "Bienestar Demo", "license": "GPL-3.0-or-later", "free": true,
+      "categories": ["healthfitness"], "version": "1.1.0", "download_size": 8388608, "installed_size": 25165824,
+      "screens": 1, "layout": "cards",
+      "description": [{"type": "p", "text": "App de salud ficticia del catálogo de demostración."}],
+      "permissions": [{"level": "low", "text": "Sin permisos especiales destacados"}],
+      "releases": [{"version": "1.1.0", "date": 1765324800, "notes": []}]
+    },
+    {
+      "id": "org.oscaros.Demo.Fallo", "name": "Prueba de errores", "glyph": "warning", "colors": ["#ff5d6c", "#b0405a"],
+      "summary": "Siempre falla al instalarse, para ver cómo se muestran los errores",
+      "developer": "Oscar OS (demo)", "license": "CC0-1.0", "free": true,
+      "categories": ["utility"], "version": "0.0.1", "download_size": 52428800, "installed_size": 104857600,
+      "screens": 0, "demo_fail": "network",
+      "description": [{"type": "p", "text": "Esta app ficticia simula un error de red a mitad de la descarga. La tienda debe mostrar el error y no marcarla como instalada."}],
+      "permissions": [{"level": "low", "text": "Sin permisos especiales destacados"}],
+      "releases": []
+    },
+    {
+      "id": "org.oscaros.Demo.Lento", "name": "Paquete grande", "glyph": "box", "colors": ["#7c6cff", "#f2609e"],
+      "summary": "Descarga simulada larga (unos 25 s) para probar la cancelación",
+      "developer": "Oscar OS (demo)", "license": "CC0-1.0", "free": true,
+      "categories": ["utility"], "version": "1.0.0", "download_size": 1073741824, "installed_size": 2147483648,
+      "screens": 0, "demo_seconds": 25,
+      "description": [{"type": "p", "text": "Paquete ficticio con una descarga simulada lenta. Úsalo para probar el botón «Cancelar»."}],
+      "permissions": [{"level": "low", "text": "Sin permisos especiales destacados"}],
+      "releases": []
+    }
+  ]
+}

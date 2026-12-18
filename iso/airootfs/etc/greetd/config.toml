@@ -1,0 +1,12 @@
+# Imagen en vivo de Oscar OS: entra sola como «oscar» la primera vez (initial_session);
+# al cerrar sesión aparece la pantalla de inicio de Oscar.
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/oscar-greeter-session"
+user = "greeter"
+
+[initial_session]
+command = "/usr/bin/oscar-hyprland-session"
+user = "oscar"

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 702" width="1248" height="702">
+  <rect width="1248" height="702" fill="#11152a"/>
+  <rect x="0" y="0" width="1248" height="64" fill="#1a1f38"/>
+  <circle cx="40" cy="32" r="14" fill="#1e2340"/><text x="66" y="40" font-family="sans-serif" font-size="22" font-weight="700" fill="#eef0f8">Códice</text>
+  <rect x="0" y="64" width="250" height="638" fill="#1a1f38" opacity=".7"/>
+  <rect x="24" y="100" width="177" height="22" rx="8" fill="#1e2340" opacity="1"/>
+  <rect x="24" y="152" width="179" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="204" width="121" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="256" width="143" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="308" width="134" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="24" y="360" width="139" height="22" rx="8" fill="#8a91b4" opacity="0.35"/>
+  <rect x="282" y="96" width="934" height="574" rx="18" fill="#1a1f38"/>
+  <rect x="312" y="130" width="316" height="16" rx="6" fill="#7c6cff" opacity=".8"/>
+  <rect x="352" y="168" width="173" height="16" rx="6" fill="#7c6cff" opacity=".8"/>
+  <rect x="352" y="206" width="359" height="16" rx="6" fill="#8a91b4" opacity=".8"/>
+  <rect x="392" y="244" width="404" height="16" rx="6" fill="#7c6cff" opacity=".8"/>
+  <rect x="312" y="282" width="197" height="16" rx="6" fill="#7c6cff" opacity=".8"/>
+  <rect x="392" y="320" width="223" height="16" rx="6" fill="#7c6cff" opacity=".8"/>
+  <rect x="392" y="358" width="387" height="16" rx="6" fill="#1e2340" opacity=".8"/>
+  <rect x="312" y="396" width="466" height="16" rx="6" fill="#8a91b4" opacity=".8"/>
+  <rect x="312" y="434" width="237" height="16" rx="6" fill="#1e2340" opacity=".8"/>
+  <rect x="392" y="472" width="399" height="16" rx="6" fill="#1e2340" opacity=".8"/>
+  <rect x="392" y="510" width="407" height="16" rx="6" fill="#8a91b4" opacity=".8"/>
+  <rect x="312" y="548" width="179" height="16" rx="6" fill="#8a91b4" opacity=".8"/>
+  <rect x="392" y="586" width="515" height="16" rx="6" fill="#1e2340" opacity=".8"/>
+  <rect x="392" y="624" width="260" height="16" rx="6" fill="#8a91b4" opacity=".8"/>
+  <rect x="762" y="644" width="462" height="40" rx="20" fill="#000" opacity=".55"/>
+  <text x="993" y="670" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#ffd27a">Captura ilustrativa · catálogo de demostración</text>
+</svg>

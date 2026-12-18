@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# carpetas de prueba del modo desarrollo
+.dev-home/
+.dev-media/
+# configuración local de la herramienta de desarrollo
+.claude/
+# resultados de construir el paquete y la imagen
+salida/
+*.iso
+packaging/arch/pkg/
+packaging/arch/src/
+packaging/arch/*.pkg.tar.*

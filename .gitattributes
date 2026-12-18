@@ -1,0 +1,6 @@
+# Oscar OS se ejecuta en Linux: todo el texto con finales de línea LF (también al trabajar desde Windows).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

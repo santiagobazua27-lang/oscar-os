@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Oscar OS
+Comment=Instala Oscar OS en el disco de este equipo
+Exec=foot --title "Instalar Oscar OS" /usr/local/bin/oscar-instalar
+Icon=/usr/lib/oscar-os/shell/assets/brand/oscar-mark-128.png
+Terminal=false
+Categories=System;

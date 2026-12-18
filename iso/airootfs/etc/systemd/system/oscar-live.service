@@ -1,0 +1,11 @@
+[Unit]
+Description=Prepara la sesión en vivo de Oscar OS (usuario oscar)
+Before=greetd.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/oscar-live-setup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

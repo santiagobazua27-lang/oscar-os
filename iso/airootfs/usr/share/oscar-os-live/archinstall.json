@@ -1,0 +1,10 @@
+{
+  "packages": ["oscar-os", "cliphist", "playerctl", "networkmanager-openvpn"],
+  "custom_commands": [
+    "systemctl enable NetworkManager.service",
+    "systemctl enable bluetooth.service",
+    "/usr/lib/oscar-os/session/oscar-configurar-inicio /usr/bin/oscar-greeter-session",
+    "systemctl enable greetd.service",
+    "flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"
+  ]
+}

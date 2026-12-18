@@ -1,0 +1,212 @@
+{
+ "appstream": {
+  "id": "org.gimp.GIMP",
+  "name": "Programa de manipulación de imágenes de GNU",
+  "summary": "Creación y manipulación de imágenes de alta gama",
+  "description": "<p>GIMP es el acrónimo de GNU Image Manipulation Program (Programa de Manipulación de Imágenes\n      GNU). Es un software libre impulsado por la comunidad para la creación y manipulación de imágenes\n      de alta calidad.</p>\n      <p>Tiene múltiples características. Puede utilizarse como programa de pintura, retoque fotográfico\n      de calidad profesional, composición de imágenes, sistema de procesamiento por lotes en línea, renderizador\n      de imágenes para producción en masa, convertidor de formato de imagen, etc.</p>\n      <p>GIMP es ampliable y extensible. Está diseñado para incorporar complementos y extensiones que\n      permiten realizar prácticamente cualquier tarea. Su avanzada interfaz de programación facilita\n      la creación de scripts para todo, desde las tareas más sencillas hasta los procedimientos de manipulación\n      de imágenes más complejos. GIMP está disponible para Linux, Microsoft Windows y macOS.</p>\n    ",
+  "developer_name": "The GIMP team",
+  "project_license": "GPL-3.0+ AND LGPL-3.0+",
+  "is_free_license": true,
+  "categories": [
+   "Graphics",
+   "2DGraphics",
+   "RasterGraphics"
+  ],
+  "icon": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/icons/128x128/org.gimp.GIMP.png",
+  "urls": {
+   "bugtracker": "https://www.gimp.org/bugs/",
+   "homepage": "https://www.gimp.org/",
+   "help": "https://www.gimp.org/docs/",
+   "donation": "https://www.gimp.org/donating/",
+   "vcs_browser": "https://gitlab.gnome.org/GNOME/gimp/",
+   "contribute": "https://www.gimp.org/develop/"
+  },
+  "branding": [
+   {
+    "value": "#f4e4cb",
+    "scheme_preference": "light",
+    "type": "primary"
+   },
+   {
+    "value": "#293a56",
+    "scheme_preference": "dark",
+    "type": "primary"
+   }
+  ],
+  "type": "desktop-application",
+  "screenshots": [
+   {
+    "sizes": [
+     {
+      "width": "1920",
+      "height": "1080",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_orig.png"
+     },
+     {
+      "width": "1248",
+      "height": "702",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_1248x702@1.png"
+     },
+     {
+      "width": "752",
+      "height": "423",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_752x423@1.png"
+     },
+     {
+      "width": "624",
+      "height": "351",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_624x351@1.png"
+     },
+     {
+      "width": "224",
+      "height": "126",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-1_224x126@1.png"
+     }
+    ],
+    "caption": "Escena 4, corte 15 de «ZeMarmot» editado en GIMP. Ilustración de Aryeom (CC BY-SA 4.0 International)",
+    "default": true
+   },
+   {
+    "sizes": [
+     {
+      "width": "1920",
+      "height": "1048",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_orig.png"
+     },
+     {
+      "width": "1248",
+      "height": "681",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_1248x681@1.png"
+     },
+     {
+      "width": "752",
+      "height": "410",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_752x410@1.png"
+     },
+     {
+      "width": "624",
+      "height": "340",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_624x340@1.png"
+     },
+     {
+      "width": "224",
+      "height": "122",
+      "scale": "1x",
+      "src": "https://dl.flathub.org/media/org/gimp/GIMP/800933a572869e1c8daee367dc2287cb/screenshots/image-2_224x122@1.png"
+     }
+    ],
+    "caption": "Fotografía de una gaviota en la playa editada en GIMP. Foto de Iana (CC BY-SA 4.0 International)",
+    "default": true
+   }
+  ],
+  "releases": [
+   {
+    "timestamp": "1793577600",
+    "version": "3.2.8",
+    "type": "stable",
+    "description": "<p>GIMP 3.2.8 fixes a lot of bugs, including platform specific bugs (for instance windowing\n          bugs on macOS and Windows).</p>\n        ",
+    "url": "https://www.gimp.org/release/3.2.8/"
+   },
+   {
+    "timestamp": "1788998400",
+    "version": "3.2.6",
+    "type": "stable",
+    "description": "<p>This new bugfix release of GIMP 3.2 brings a whole new level of stability:</p>\n          <ul>\n            <li>New input axis \"Rotation\" (a.k.a. \"barrel rotation\") supported in dynamics</li>\n            <li>Bug fixes and usability improvements to recently added features and non-destructive workflows</li>\n            <li>A lot of maintenance love happened for the macOS version</li>\n            <li>gimptool utility can now compile GEGL operations (filters) and work better on macOS,\n            Windows and AppImage</li>\n            <li>Many file formats support improved</li>\n            <li>Various vulnerabilities fixed</li>\n          </ul>\n        ",
+    "url": "https://www.gimp.org/release/3.2.6/"
+   }
+  ]
+ },
+ "summary": {
+  "arches": [
+   "x86_64",
+   "aarch64"
+  ],
+  "branch": "stable",
+  "timestamp": 1797386965,
+  "download_size": 102633726,
+  "installed_size": 268818432,
+  "metadata": {
+   "name": "org.gimp.GIMP",
+   "runtime": "org.gnome.Platform/x86_64/51",
+   "sdk": "org.gnome.Sdk/x86_64/51",
+   "tags": [
+    "GTK+3",
+    "stable"
+   ],
+   "command": "gimp",
+   "permissions": {
+    "shared": [
+     "ipc",
+     "network"
+    ],
+    "sockets": [
+     "fallback-x11",
+     "wayland"
+    ],
+    "devices": [
+     "all"
+    ],
+    "filesystems": [
+     "xdg-config/GIMP:create",
+     "xdg-config/gtk-3.0:ro",
+     "/tmp",
+     "xdg-run/gvfsd",
+     "host",
+     "xdg-run/gvfs"
+    ],
+    "session-bus": {
+     "talk": [
+      "com.canonical.AppMenu.Registrar",
+      "org.kde.kwin.Screenshot",
+      "org.gtk.vfs.*",
+      "org.gnome.Shell.Screenshot",
+      "org.freedesktop.FileManager1"
+     ]
+    }
+   },
+   "extensions": {
+    "org.gimp.GIMP.Debug": {
+     "directory": "lib/debug",
+     "autodelete": "true",
+     "no-autodownload": "true"
+    },
+    "org.gimp.GIMP.Manual": {
+     "directory": "share/gimp/3.0/help",
+     "version": "3.2",
+     "locale-subset": "true",
+     "no-autodownload": "true"
+    },
+    "org.gimp.GIMP.Plugin": {
+     "directory": "extensions",
+     "version": "3",
+     "merge-dirs": "plug-ins;scripts",
+     "add-ld-path": "lib",
+     "subdirectories": "true",
+     "no-autodownload": "true"
+    }
+   },
+   "runtimeIsEol": false,
+   "runtimeInstalledSize": 1119442944,
+   "runtimeName": "GNOME Application Platform version 51",
+   "built-extensions": [
+    "org.gimp.GIMP.Debug",
+    "org.gimp.GIMP.Sources"
+   ]
+  },
+  "branches": {
+   "stable": {
+    "download_size": 102633726,
+    "installed_size": 268818432
+   }
+  }
+ }
+}

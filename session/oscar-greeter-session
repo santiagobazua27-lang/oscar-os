@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# oscar-greeter-session — lo arranca greetd ([default_session] command) como su usuario «greeter».
+# Pone la distribución de teclado del sistema y abre la pantalla de inicio de Oscar dentro de cage.
+set -euo pipefail
+
+OSCAR_DEFAULT_LIBDIR=/usr/lib/oscar-os   # «make install» reescribe esta línea
+
+self="$(readlink -f "${BASH_SOURCE[0]}")"
+here="$(cd "$(dirname "$self")" && pwd)"
+if [[ -d "$here/../greeter" ]]; then
+  libdir="$(cd "$here/.." && pwd)"
+else
+  libdir="$OSCAR_DEFAULT_LIBDIR"
+fi
+
+layout="$(cd "$libdir" && python3 -c 'from oscard.compositor.hyprconf import detect_kb_layout; print(detect_kb_layout())' 2>/dev/null || true)"
+[[ "$layout" =~ ^[a-z]{2,8}(,[a-z]{2,8})*$ ]] || layout=us
+export XKB_DEFAULT_LAYOUT="$layout"
+exec cage -s -m last -- python3 "$libdir/greeter/oscar_greeter.py"
