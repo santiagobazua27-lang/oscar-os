@@ -27,6 +27,9 @@ for f in /boot/firmware/user-data /boot/firmware/meta-data /boot/firmware/networ
   [[ -f $f ]] && { echo "--- $f"; grep -v -i -E 'passw|psk' "$f" || true; }
 done
 ls /etc/cloud/cloud.cfg.d 2>/dev/null || echo "(sin cloud-init)"
+for f in /etc/cloud/cloud.cfg.d/*.cfg; do
+  [[ -f $f ]] && { echo "--- $f"; grep -v -E '^[[:space:]]*(#|$)' "$f" | grep -v -i -E 'passw|psk' || true; }
+done
 systemctl list-unit-files --state=enabled --no-pager 2>/dev/null | head -80 || true
 endgroup
 
@@ -49,7 +52,9 @@ if compgen -G "/usr/lib/systemd/system/userconfig.service" >/dev/null || compgen
   systemctl mask userconfig.service
 fi
 if [[ -d /etc/cloud/cloud.cfg.d ]]; then
-  cat > /etc/cloud/cloud.cfg.d/99-oscar-os.cfg <<'CFG'
+  # «zz-» para que se lea la última, después de 99_raspberry-pi.cfg: si no, aquella podría pedir el
+  # usuario por defecto, y al crearlo Raspberry Pi OS renombra el usuario 1000 (rename-user).
+  cat > /etc/cloud/cloud.cfg.d/zz-oscar-os.cfg <<'CFG'
 # Oscar OS: el usuario «oscar» ya existe en la imagen; cloud-init no crea el usuario por defecto.
 # (Si Raspberry Pi Imager añade usuarios propios en user-data, esos sí se crean.)
 users: []
